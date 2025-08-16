@@ -1,20 +1,39 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import { SafeAreaView, StatusBar, StyleSheet } from "react-native";
+import HomeScreen from "./components/views/HomeScreen";
+import TimerScreen from "./components/views/TimerScreen";
 
-export default function App() {
+const App = () => {
+  const [currentScreen, setCurrentScreen] = useState("home");
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+
+  const handleSelectRecipe = (key, recipe) => {
+    setSelectedRecipe(recipe);
+    setCurrentScreen("timer");
+  };
+
+  const handleBackToHome = () => {
+    setCurrentScreen("home");
+    setSelectedRecipe(null);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="light-content" backgroundColor="#0F0F0F" />
+      {currentScreen === "home" ? (
+        <HomeScreen onSelectRecipe={handleSelectRecipe} />
+      ) : (
+        <TimerScreen recipe={selectedRecipe} onBack={handleBackToHome} />
+      )}
+    </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#0F0F0F",
   },
 });
+
+export default App;
